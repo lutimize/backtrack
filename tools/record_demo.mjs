@@ -37,6 +37,8 @@ await page.addInitScript(() => {
   };
   const origStart = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function (...a) {
+    // Decoding the lecture to 16 kHz also starts a source node, in an OfflineAudioContext: not a replay.
+    if (this.context instanceof OfflineAudioContext) return origStart.apply(this, a);
     media.push({ kind: 'replay', ev: 'start', wall: Date.now() / 1000, rate: this.playbackRate.value, seconds: this.buffer.duration });
     this.addEventListener('ended', () => media.push({ kind: 'replay', ev: 'ended', wall: Date.now() / 1000 }));
     return origStart.apply(this, a);

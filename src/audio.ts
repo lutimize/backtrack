@@ -142,7 +142,7 @@ export async function micSource(onSamples: (x: Float32Array) => void): Promise<S
   };
 }
 
-let player: { ctx: AudioContext; node: AudioBufferSourceNode } | null = null;
+let player: { ctx: AudioContext; node: AudioBufferSourceNode; done: () => void } | null = null;
 
 /** Play a stretch of 16 kHz audio (the missed sentence). Resolves when it ends or is stopped. */
 export function playPcm(x: Float32Array, rate = 0.9): Promise<void> {
@@ -154,8 +154,8 @@ export function playPcm(x: Float32Array, rate = 0.9): Promise<void> {
   node.buffer = buf;
   node.playbackRate.value = rate;
   node.connect(ctx.destination);
-  player = { ctx, node };
   return new Promise((resolve) => {
+    player = { ctx, node, done: resolve };
     node.onended = () => {
       if (player?.node === node) stopPcm();
       resolve();
@@ -168,6 +168,9 @@ export function stopPcm(): void {
   if (!player) return;
   const p = player;
   player = null;
+  // Closing the context can drop the node's `ended` event, so settle the caller here
+  // (otherwise a lecture paused for the replay would never resume after Esc).
+  p.done();
   try {
     p.node.stop();
   } catch {
