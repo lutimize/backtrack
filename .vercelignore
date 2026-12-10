@@ -1,0 +1,8 @@
+node_modules
+dist
+docs
+tools
+test
+.git
+.env*
+.vercel

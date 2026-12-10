@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Backtrack: bring back the sentence you missed</title>
+    <meta name="description" content="Live lecture captions that run in your browser. Press Space to bring back the sentence you just missed, pin what confused you, review it after class." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="mark" href="/" aria-label="Backtrack home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6 4 12l7 6V6Zm9 0-7 6 7 6V6Z" /></svg>
+        <span>Backtrack</span>
+      </a>
+      <div class="top-right">
+        <span class="chip" id="model-chip" hidden></span>
+        <button class="ghost" id="open-settings" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+          Reading settings
+        </button>
+      </div>
+    </header>
+
+    <!-- Start -->
+    <main id="start" class="view start">
+      <section class="hero">
+        <p class="eyebrow">Live captions for lectures, on your own device</p>
+        <h1>Lost the last sentence?<br />Press <kbd>Space</kbd>.</h1>
+        <p class="lede">
+          Backtrack writes captions while your teacher talks. When your attention slips or a word goes past too fast,
+          one key brings back what was just said, large and still, while the captions keep going behind it.
+          Pin what confused you and take it home as review cards.
+        </p>
+        <div class="sources">
+          <button class="source primary" id="start-demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7L7 5Z" /></svg>
+            <span><strong>Try the demo lecture</strong><small>Michael Faraday on candles, 1848. 1 min 48 s, public domain</small></span>
+          </button>
+          <button class="source" id="start-mic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+            <span><strong>Use my microphone</strong><small>For a class happening now</small></span>
+          </button>
+          <label class="source" id="start-file-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z" /><path d="M14 3v4h4M10 12v5m3-3v3" /></svg>
+            <span><strong>Open a recording</strong><small>mp3, wav, m4a, webm</small></span>
+            <input type="file" id="start-file" accept="audio/*,video/webm,video/mp4" />
+          </label>
+        </div>
+        <p class="privacy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+          Speech is recognised in this browser with Whisper. Audio is never uploaded. The model (about 40 MB) downloads once.
+        </p>
+        <div class="loading" id="loading" hidden>
+          <div class="bar"><i id="loading-bar"></i></div>
+          <p id="loading-text">Preparing the speech model</p>
+        </div>
+      </section>
+
+      <section class="how" aria-label="How it works">
+        <article>
+          <span class="step">1</span>
+          <h2>Captions as it happens</h2>
+          <p>Whisper runs inside the page and turns speech into whole sentences a few seconds behind the speaker.</p>
+        </article>
+        <article>
+          <span class="step">2</span>
+          <h2><kbd>Space</kbd> brings it back</h2>
+          <p>The sentence you most likely missed is held on screen, with the 20 seconds before it. Press <kbd>R</kbd> to hear it again, slower.</p>
+        </article>
+        <article>
+          <span class="step">3</span>
+          <h2><kbd>P</kbd> pins the confusing part</h2>
+          <p>After class every pin becomes a review card with the sentence and its context. Download it as Markdown.</p>
+        </article>
+      </section>
+
+      <section class="past" id="past" hidden>
+        <h2>Earlier sessions in this browser</h2>
+        <ul id="past-list"></ul>
+      </section>
+
+      <footer class="credit">
+        Demo audio: <em>The Chemical History of a Candle</em>, Lecture I, by Michael Faraday. LibriVox recording read by Availle, public domain.
+        <a href="https://github.com/lutimize/backtrack">Source code</a>
+      </footer>
+    </main>
+
+    <!-- Live -->
+    <main id="live" class="view live" hidden>
+      <section class="stream-wrap" aria-label="Live captions">
+        <div class="stream-head">
+          <span class="dot" id="live-dot"></span>
+          <span id="live-label">Live captions</span>
+          <span class="lag" id="lag"></span>
+        </div>
+        <ol class="stream" id="stream" aria-live="off"></ol>
+        <button class="jump" id="jump" hidden>Back to the newest line</button>
+      </section>
+
+      <aside class="panel" id="panel" aria-label="Backtrack" aria-live="polite">
+        <div class="panel-empty" id="panel-empty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6 4 12l7 6V6Zm9 0-7 6 7 6V6Z" /></svg>
+          <h2>Lost the thread?</h2>
+          <p>Press <kbd>Space</kbd> or the Backtrack button. The sentence you missed stays here, large and still, while the captions keep going.</p>
+          <p>Tap any caption to hold it here too.</p>
+        </div>
+        <div class="panel-body" id="panel-body" hidden>
+          <div class="panel-head">
+            <span class="chip blue" id="panel-at"></span>
+            <button class="ghost small" id="panel-close">Back to live <kbd>Esc</kbd></button>
+          </div>
+          <ol class="held" id="held"></ol>
+          <p class="pending" id="pending" hidden>Still writing the last few seconds…</p>
+          <div class="panel-actions">
+            <button class="secondary" id="hear">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4Z" /><path d="M16 9a4 4 0 0 1 0 6" /></svg>
+              Hear it again <kbd>R</kbd>
+            </button>
+            <button class="secondary" id="pin-held">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6Zm3 9v7" /></svg>
+              <span>Pin as confusing</span> <kbd>P</kbd>
+            </button>
+          </div>
+          <p class="hint">Move between sentences with <kbd>↑</kbd> <kbd>↓</kbd></p>
+        </div>
+      </aside>
+
+      <footer class="dock">
+        <button class="primary big" id="backtrack">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6 4 12l7 6V6Zm9 0-7 6 7 6V6Z" /></svg>
+          Backtrack <kbd class="dark">Space</kbd>
+        </button>
+        <button class="secondary big" id="pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6Zm3 9v7" /></svg>
+          Pin <kbd>P</kbd>
+        </button>
+        <div class="timeline" id="timeline" aria-hidden="true">
+          <div class="track"><i id="progress"></i></div>
+          <div class="pins" id="pin-marks"></div>
+        </div>
+        <span class="time" id="time">0:00</span>
+        <button class="ghost" id="pause" hidden>Pause</button>
+        <button class="ghost" id="finish">End and review</button>
+      </footer>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </main>
+
+    <!-- Review -->
+    <main id="review" class="view review" hidden>
+      <header class="review-head">
+        <div>
+          <p class="eyebrow">Review</p>
+          <input class="title-input" id="title" aria-label="Session title" />
+          <p class="meta" id="review-meta"></p>
+        </div>
+        <div class="review-actions">
+          <button class="primary" id="download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+            Download Markdown
+          </button>
+          <button class="secondary" id="copy">Copy</button>
+          <button class="ghost" id="new">New session</button>
+        </div>
+      </header>
+      <ol class="cards" id="cards"></ol>
+      <p class="empty" id="cards-empty" hidden>No pins in this session. Press <kbd>P</kbd> during a lecture to collect the parts you want to ask about.</p>
+      <details class="full">
+        <summary>Full transcript</summary>
+        <div id="full"></div>
+      </details>
+    </main>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form method="dialog">
+        <h2 id="settings-title">Reading settings</h2>
+        <fieldset>
+          <legend>Text size</legend>
+          <div class="seg" data-setting="size">
+            <label><input type="radio" name="size" value="s" />Small</label>
+            <label><input type="radio" name="size" value="m" />Medium</label>
+            <label><input type="radio" name="size" value="l" />Large</label>
+            <label><input type="radio" name="size" value="xl" />Extra large</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Line spacing</legend>
+          <div class="seg" data-setting="spacing">
+            <label><input type="radio" name="spacing" value="1.45" />Tight</label>
+            <label><input type="radio" name="spacing" value="1.7" />Normal</label>
+            <label><input type="radio" name="spacing" value="2.05" />Loose</label>
+          </div>
+        </fieldset>
+        <label class="switch"><input type="checkbox" id="set-contrast" /><span>High contrast</span></label>
+        <label class="switch"><input type="checkbox" id="set-font" /><span>Easy-read font (Atkinson Hyperlegible)</span></label>
+        <fieldset>
+          <legend>Speech model</legend>
+          <div class="seg" data-setting="model">
+            <label><input type="radio" name="model" value="onnx-community/whisper-tiny.en" />Fast (tiny, about 40 MB)</label>
+            <label><input type="radio" name="model" value="onnx-community/whisper-base.en" />More accurate (base, about 75 MB)</label>
+          </div>
+          <p class="note">English lectures. The model change applies to the next session.</p>
+        </fieldset>
+        <div class="dialog-actions"><button class="primary" value="close">Done</button></div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

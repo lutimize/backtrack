@@ -1,0 +1,142 @@
+{
+  "when": "2026-12-10T18:14:31.781Z",
+  "device": "wasm",
+  "model": "onnx-community/whisper-tiny.en",
+  "stats": {
+    "windows": 18,
+    "audioSeconds": 108.79999999999998,
+    "inferMs": 30890.255000002682,
+    "sentences": 18,
+    "delayMedian": 1.92,
+    "delayMax": 5.79
+  },
+  "windows": [
+    {
+      "start": 0,
+      "end": 5.5865,
+      "ms": 2029,
+      "text": " And now, my boys and girls, I must first tell you of what candles are made.",
+      "delay": 2.33
+    },
+    {
+      "start": 5.5865,
+      "end": 14.687000000000001,
+      "ms": 2754,
+      "text": " Some are great curiosities. I have here some bits of timber, branches of trees, particularly famous for their burning.",
+      "delay": 3.05
+    },
+    {
+      "start": 14.687,
+      "end": 22.787125,
+      "ms": 2756,
+      "text": " And here you see a piece of that very curious substance taking out of some of the bogs in Ireland called Candlewood.",
+      "delay": 3.06
+    },
+    {
+      "start": 22.787125,
+      "end": 29.58725,
+      "ms": 2161,
+      "text": " A hard, strong, excellent wood, evidently fitted for good work as a registrar of force.",
+      "delay": 2.46
+    },
+    {
+      "start": 29.58725,
+      "end": 35.66225,
+      "ms": 1761,
+      "text": " And yet, with all, burning so well that where it is found they make splinters of it.",
+      "delay": 5.79
+    },
+    {
+      "start": 35.66225,
+      "end": 41.1871875,
+      "ms": 1561,
+      "text": " and tortures since it burns like a candle and gives a very good light indeed.",
+      "delay": 1.86
+    },
+    {
+      "start": 41.1871875,
+      "end": 49.287375,
+      "ms": 1876,
+      "text": " And in this wood, we have one of the most beautiful illustrations of the general nature of a candle that I can possibly give.",
+      "delay": 2.18
+    },
+    {
+      "start": 49.287375,
+      "end": 55.488125,
+      "ms": 1359,
+      "text": " The fuel provided the means of bringing that fuel to the place of chemical action",
+      "delay": 1.66
+    },
+    {
+      "start": 55.488125,
+      "end": 61.58743749999999,
+      "ms": 1612,
+      "text": " The regular and gratula supply of air to that place of action, heat and light.",
+      "delay": 1.91
+    },
+    {
+      "start": 61.5874375,
+      "end": 68.387375,
+      "ms": 1692,
+      "text": " all produced by a little piece of wood of this kind, forming, in fact, a natural candle.",
+      "delay": 1.99
+    },
+    {
+      "start": 68.387375,
+      "end": 73.3875,
+      "ms": 1539,
+      "text": " But we must speak of candles as they are in commerce.",
+      "delay": 1.84
+    },
+    {
+      "start": 73.3875,
+      "end": 77.188,
+      "ms": 1261,
+      "text": " Here are a couple of candles commonly called dips.",
+      "delay": 1.56
+    },
+    {
+      "start": 77.188,
+      "end": 85.68875,
+      "ms": 1777,
+      "text": " The are made of lengths of cotton cut off, hung up by a loop dipped into melted tallow, taken out again and cooled.",
+      "delay": 2.08
+    },
+    {
+      "start": 85.68875,
+      "end": 90.687625,
+      "ms": 1549,
+      "text": " Then re-dipped until there is an accumulation of Tello around the cotton.",
+      "delay": 1.85
+    },
+    {
+      "start": 90.687625,
+      "end": 95.98774999999999,
+      "ms": 1519,
+      "text": " In order that you may have an idea of the various characters of these candles,",
+      "delay": 1.82
+    },
+    {
+      "start": 95.98775,
+      "end": 101.78925000000001,
+      "ms": 1617,
+      "text": " You see these which I hold in my hand. They are very small and very curious.",
+      "delay": 1.92
+    },
+    {
+      "start": 101.78925,
+      "end": 107.58874999999999,
+      "ms": 1215,
+      "text": " They are, or were, the candles used by the miners in coal mines.",
+      "delay": 1.52
+    },
+    {
+      "start": 107.58875,
+      "end": 108.80000000000001,
+      "ms": 854,
+      "text": " in all.",
+      "delay": 1.16
+    }
+  ],
+  "transcript": "And now, my boys and girls, I must first tell you of what candles are made. Some are great curiosities. I have here some bits of timber, branches of trees, particularly famous for their burning. And here you see a piece of that very curious substance taking out of some of the bogs in Ireland called Candlewood. A hard, strong, excellent wood, evidently fitted for good work as a registrar of force. And yet, with all, burning so well that where it is found they make splinters of it. and tortures since it burns like a candle and gives a very good light indeed. And in this wood, we have one of the most beautiful illustrations of the general nature of a candle that I can possibly give. The fuel provided the means of bringing that fuel to the place of chemical action The regular and gratula supply of air to that place of action, heat and light. all produced by a little piece of wood of this kind, forming, in fact, a natural candle. But we must speak of candles as they are in commerce. Here are a couple of candles commonly called dips. The are made of lengths of cotton cut off, hung up by a loop dipped into melted tallow, taken out again and cooled. Then re-dipped until there is an accumulation of Tello around the cotton. In order that you may have an idea of the various characters of these candles, You see these which I hold in my hand. They are very small and very curious. They are, or were, the candles used by the miners in coal mines. in all."
+}

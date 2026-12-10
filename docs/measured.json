@@ -1,0 +1,46 @@
+{
+  "runs": [
+    {
+      "file": "e2e-run-1.json",
+      "windows": 18,
+      "audio": 108.79999999999998,
+      "infer": 35.34355000000261,
+      "rtf": 0.32484880514708286,
+      "delayMedian": 2.33,
+      "delayMax": 5.82,
+      "errors": 13,
+      "words": 273,
+      "rate": 0.047619047619047616
+    },
+    {
+      "file": "e2e-run-2.json",
+      "windows": 18,
+      "audio": 108.80000000000003,
+      "infer": 33.30647999999859,
+      "rtf": 0.3061257352941046,
+      "delayMedian": 2.29,
+      "delayMax": 6.04,
+      "errors": 11,
+      "words": 273,
+      "rate": 0.040293040293040296
+    },
+    {
+      "file": "e2e-run-3.json",
+      "windows": 18,
+      "audio": 108.79999999999998,
+      "infer": 30.890255000002682,
+      "rtf": 0.2839177849264953,
+      "delayMedian": 1.92,
+      "delayMax": 5.79,
+      "errors": 11,
+      "words": 273,
+      "rate": 0.040293040293040296
+    }
+  ],
+  "markdown": "| Run | Windows | Audio | Model time | Real-time factor | Text on screen after the window ends (median / max) | Word errors (WER) |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | 18 | 108.8 s | 35.3 s | 0.32 | 2.33 s / 5.82 s | 13 / 273 = 4.8% |\n| 2 | 18 | 108.8 s | 33.3 s | 0.31 | 2.29 s / 6.04 s | 11 / 273 = 4.0% |\n| 3 | 18 | 108.8 s | 30.9 s | 0.28 | 1.92 s / 5.79 s | 11 / 273 = 4.0% |\n\nReal-time factor = model time / audio length (below 1 means faster than the lecturer speaks). A window is 4 to 10 s of audio, so a caption appears roughly one window plus 1.9 to 2.3 s (median) after the words were spoken.",
+  "video_lines": [
+    "Measured on one Windows desktop, 3 runs of the demo lecture:",
+    "model time 0.28 to 0.32 x the audio length, captions on screen a median 1.9 to 2.3 s after each window,",
+    "4.0 to 4.8% word error rate against Faraday's printed text."
+  ]
+}
