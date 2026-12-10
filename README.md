@@ -2,7 +2,7 @@
 
 **Live lecture captions that run in your browser, with one key that brings back the sentence you just missed.**
 
-Try it: https://backtrack-lecture.vercel.app · Demo video: __VIDEO_URL__ · Built for Ryze Hacks 2026 (Accessible Education, Student Wellbeing and Productivity)
+Try it: https://backtrack-lecture.vercel.app · Demo video: https://www.youtube.com/watch?v=U58gwB91N0U · Built for Ryze Hacks 2026 (Accessible Education, Student Wellbeing and Productivity)
 
 ![Backtrack holding a missed sentence while the captions continue](docs/screens/3-pinned.png)
 
