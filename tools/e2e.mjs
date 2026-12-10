@@ -86,6 +86,8 @@ check((await page.evaluate(() => window.backtrack.pins.length)) === 3, 'three pi
 await page.waitForFunction(() => window.backtrack.ended, null, { timeout: 120_000 });
 await page.waitForFunction(() => window.backtrack.busy === 0 && !window.backtrack.sentences.some((s) => !s.closed), null, { timeout: 120_000 });
 check((await page.evaluate(() => window.backtrack.covered)) > 107, 'the whole recording was transcribed, up to the last window');
+await page.waitForTimeout(400);
+check(await page.locator('#pause').isHidden(), 'no Pause/Resume button once the recording has ended');
 await page.screenshot({ path: `${OUT}/4-live-end.png` });
 const stats = await page.evaluate(() => ({ ...window.backtrack.stats, sentences: window.backtrack.sentences.length }));
 const transcript = await page.evaluate(() => window.backtrack.sentences.map((s) => s.text).join(' '));

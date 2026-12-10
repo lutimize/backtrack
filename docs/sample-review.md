@@ -8,14 +8,14 @@ Review cards from Backtrack, 2026-12-10. 3 confusing moments.
 
 Before: I have here some bits of timber, branches of trees, particularly famous for their burning.
 
-After: A hard, strong, excellent wood, evidently fitted for good work as a registrar of force.
+After: A hard, strong, excellent wood, evidently fitted for good work as a registrar of forests.
 
 My question: What is tallow made from?
 
 
 ## 2. At 0:22
 
-> A hard, strong, excellent wood, evidently fitted for good work as a registrar of force.
+> A hard, strong, excellent wood, evidently fitted for good work as a registrar of forests.
 
 Before: And here you see a piece of that very curious substance taking out of some of the bogs in Ireland called Candlewood.
 

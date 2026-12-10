@@ -328,6 +328,8 @@ function renderTicker() {
   dot.className = `dot ${source.paused() || ended ? 'off' : 'on'}`;
   $('live-label').textContent = ended ? 'Captions' : source.paused() ? 'Paused' : 'Live captions';
   $('pause').textContent = source.paused() ? 'Resume' : 'Pause';
+  // Nothing left to play once a recording has ended.
+  $('pause').hidden = source.kind !== 'file' || ended;
 }
 window.setInterval(() => {
   if (!$('live').hidden) {
